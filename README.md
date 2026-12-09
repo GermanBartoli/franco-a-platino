@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/GermanBartoli/franco-a-platino/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/franco-a-platino?label=versi%C3%B3n&amp;style=flat-square&amp;color=196674" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Tecnolog%C3%ADa-HTML%20%2B%20CSS%20%2B%20JavaScript-196674?style=flat-square" alt="Tecnología · HTML + CSS + JavaScript" />
   <img src="https://img.shields.io/badge/Proyecto-League%20of%20Legends-196674?style=flat-square" alt="Proyecto · League of Legends" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Platino%20IV-196674?style=flat-square" alt="Función · Platino IV" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Selecci%C3%B3n%20de%20campeones-196674?style=flat-square" alt="Función · Selección de campeones" />
