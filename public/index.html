@@ -19,6 +19,50 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://franco-a-platino.pages.dev/recursos/victoria.png">
   <link rel="stylesheet" href="estilo.css">
+  <style>
+    .reservar-fotos .captura img { display: none; }
+    .reservar-fotos .captura::before {
+      content: "";
+      display: block;
+      aspect-ratio: 1608 / 903;
+      margin: 1rem 0 .5rem;
+    }
+    .reservar-fotos .fotos-ascenso .captura::before { aspect-ratio: 1607 / 904; }
+    .reservar-fotos .captura:has(img[width="1326"])::before { aspect-ratio: 1326 / 903; }
+    img[data-origen] { opacity: 0; }
+  </style>
+  <script>
+    if ("IntersectionObserver" in window) {
+      const raiz = document.documentElement;
+      const mostrar = (foto) => {
+        if (!foto.dataset.origen) return;
+        foto.src = foto.dataset.origen;
+        delete foto.dataset.origen;
+      };
+      const mostrarTodo = () => {
+        document.querySelectorAll("img[data-origen]").forEach(mostrar);
+      };
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          const cerca = new IntersectionObserver((entradas) => {
+            for (const entrada of entradas) if (entrada.isIntersecting) {
+              mostrar(entrada.target);
+              cerca.unobserve(entrada.target);
+            }
+          }, { rootMargin: "240px 0px" });
+          for (const foto of document.querySelectorAll("a.captura img")) {
+            cerca.observe(foto);
+            foto.dataset.origen = foto.getAttribute("src");
+            foto.removeAttribute("src");
+            foto.closest("a")?.addEventListener("focus", () => mostrar(foto), { once: true });
+          }
+        } catch { mostrarTodo(); }
+        finally { raiz.classList.remove("reservar-fotos"); }
+      });
+      addEventListener("beforeprint", mostrarTodo);
+      raiz.classList.add("reservar-fotos");
+    }
+  </script>
 </head>
 <body>
   <header><div class="marca"><i aria-hidden="true">✦</i> BrasomLAN</div><span class="region" id="directo">Directo finalizado</span></header>
